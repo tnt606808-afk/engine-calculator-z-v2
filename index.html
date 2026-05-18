@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engine Calculator Z</title>
+<style>
+/* แก้ไขให้ดึงไฟล์ bg.jpg.jpeg ตามที่อยู่บน GitHub ของช่างเป๊ะๆ */
+body {
+    background: #0c1016 url('bg.jpg.jpeg') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    margin: 0;
+}
+
+header {
+    background-color: rgba(21, 27, 38, 0.85);
+    border-bottom: 3px solid #00d9ff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.header-banner {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    display: block;
+}
+
+.container{padding:20px;max-width:600px;margin:0 auto}
+.card{background:#1a2230;padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 6px rgba(0,0,0,0.15)}
+h2{color:#00d9ff;margin-top:0;font-size:20px;border-bottom:1px solid #2b3446;padding-bottom:8px}
+label{display:block;margin-top:14px;margin-bottom:6px;font-size:14px;color:#cbd5e1}
+input,select{width:100%;padding:12px;border:2px solid #2b3446;border-radius:10px;background:#2b3446;color:#fff;font-size:16px;box-sizing:border-box;transition:0.2s}
+input:focus,select:focus{border-color:#00d9ff;outline:none}
+button{width:100%;padding:14px;margin-top:18px;border:none;border-radius:12px;background:linear-gradient(135deg,#00bcd4,#00d9ff);color:#fff;font-size:16px;font-weight:bold;cursor:pointer;transition:0.2s}
+button:active{transform:scale(0.98)}
+.result{margin-top:16px;background:#10151d;padding:16px;border-radius:12px;font-size:16px;line-height:1.7;border-left:4px solid #00d9ff}
+.small{color:#94a3b8;font-size:13px;line-height:1.6;background:#10151d;padding:10px;border-radius:8px;margin-bottom:10px}
+.good{color:#4ade80;font-weight:bold}
+.warn{color:#f87171;font-weight:bold}
+</style>
+</head>
+<body>
+
+<header>
+    <svg class="header-banner" viewBox="0 0 500 135" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <pattern id="camo-pattern" x="0" y="0" width="150" height="150" patternUnits="userSpaceOnUse">
+                <rect width="150" height="150" fill="#12161f"/>
+                <path d="M30,20 Q50,10 70,30 T110,20 T140,50 T100,90 T40,60 Z" fill="#1a202c" opacity="0.6"/>
+                <path d="M10,80 Q40,110 20,130 T60,140 T90,110 T40,80 Z" fill="#0f131a" opacity="0.8"/>
+                <path d="M5,10 Q25,40 45,15" stroke="#4a5568" stroke-width="1.5" fill="none" opacity="0.4"/>
+                <path d="M80,100 Q120,70 135,115" stroke="#4a5568" stroke-width="1.5" fill="none" opacity="0.4"/>
+                <path d="M100,30 Q120,50 140,25" stroke="#334155" stroke-width="2" fill="none" opacity="0.3"/>
+            </pattern>
+            
+            <style>
+                .graffiti-text {
+                    font-family: 'Impact', 'Arial Black', sans-serif;
+                    font-style: italic;
+                    font-weight: 900;
+                    font-size: 52px;
+                    fill: #ffffff;
+                    stroke: #000000;
+                    stroke-width: 11px;
+                    stroke-linejoin: round;
+                    paint-order: stroke fill;
+                    letter-spacing: -1px;
+                }
+                .graffiti-z {
+                    font-size: 68px;
+                    fill: #ffffff;
+                    stroke: #000000;
+                    stroke-width: 12px;
+                    paint-order: stroke fill;
+                }
+            </style>
+        </defs>
+        
+        <rect width="500" height="135" fill="url(#camo-pattern)"/>
+        <rect width="500" height="135" fill="black" opacity="0.2"/>
+        
+        <path d="M 45 118 Q 250 142 455 112" stroke="#000000" stroke-width="16" stroke-linecap="round" fill="none"/>
+        <path d="M 45 118 Q 250 142 455 112" stroke="#ffffff" stroke-width="6" stroke-linecap="round" fill="none"/>
+        
+        <text x="250" y="58" class="graffiti-text" text-anchor="middle" transform="rotate(-2 250 58)">Engine</text>
+        <text x="250" y="108" class="graffiti-text" text-anchor="middle" transform="rotate(-1 250 108)">Calculator <tspan class="graffiti-z" font-family="'Courier New', sans-serif">Z</tspan></text>
+    </svg>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>1️⃣ คำนวณ CC เครื่องยนต์</h2>
+<label>ขนาดลูกสูบ (มม.)</label>
+<input type="text" id="bore" placeholder="เช่น 57 หรือ 57+0.5" onblur="evaluateInput(this)">
+<label>ระยะชัก (มม.)</label>
+<input type="text" id="stroke" placeholder="เช่น 58.7 หรือ 58.7+3" onblur="evaluateInput(this)">
+<label>จำนวนสูบ</label>
+<input type="text" id="cyl" value="1" onblur="evaluateInput(this)">
+<button onclick="calcCC()">คำนวณความจุ</button>
+<div class="result" id="ccResult">กรอกข้อมูลแล้วกดคำนวณ</div>
+</div>
+
+<div class="card">
+<h2>2️⃣ หา CC เบ้าฝา (สูตรกำลังอัด)</h2>
+<div class="small">
+ใส่อัตราส่วนกำลังอัดที่ต้องการ ระบบจะคำนวณหาปริมาตรฝาสูบที่เหมาะสม
+</div>
+<label>CC เครื่องยนต์</label>
+<input type="text" id="vd" placeholder="เช่น 150 หรือ 147+3" onblur="evaluateInput(this)">
+<label>อัตราส่วนกำลังอัดที่ต้องการ (เช่น 11.5)</label>
+<input type="text" id="rc" placeholder="เช่น 11.5" onblur="evaluateInput(this)">
+<label>ชนิดน้ำมันเชื้อเพลิง</label>
+<select id="fuel">
+<option value="91">แก๊สโซฮอล์ 91</option>
+<option value="95">แก๊สโซฮอล์ 95 / เบนซิน</option>
+<option value="E20">E20</option>
+<option value="E85">E85</option>
+</select>
+<button onclick="calcHead()">คำนวณปริมาตรฝา</button>
+<div class="result" id="headResult">กรอกข้อมูลแล้วกดคำนวณ</div>
+</div>
+
+<div class="card">
+<h2>3️⃣ คำนวณขนาดลิ้นเร่ง</h2>
+<div class="small">
+สูตรคำนวณสเต็ปโมดิฟาย: TB = 0.76 × √(Liters × RPM)
+</div>
+<label>รูปแบบการใช้งาน</label>
+<select id="style">
+<option value="street">ใช้งานทั่วไป / หลังถนน</option>
+<option value="race">สายซิ่ง / เซอร์กิต (+1 มม.)</option>
+<option value="drag">Drag / แว้นควอเตอร์ไมล์ (+2 มม.)</option>
+</select>
+<label>CC เครื่องยนต์</label>
+<input type="text" id="enginecc" placeholder="เช่น 147" onblur="evaluateInput(this)">
+<label>รอบเครื่องยนต์สูงสุด (RPM)</label>
+<input type="text" id="rpm" placeholder="เช่น 11000 หรือ 10500+1000" onblur="evaluateInput(this)">
+<button onclick="calcThrottle()">คำนวณขนาดลิ้น</button>
+<div class="result" id="throttleResult">กรอกข้อมูลแล้วกดคำนวณ</div>
+</div>
+
+<div class="card">
+<h2>4️⃣ ค่า AFR แนะนำ (Air-Fuel Ratio)</h2>
+<div class="small">
+<b>Gasoline 91 / 95</b><br>
+• เดินเบา / ใช้งานทั่วไป: 13.5 - 14.0 : 1<br>
+• รีดแรงม้า / สายซิ่ง: 12.5 - 13.2 : 1<br><br>
+<b>E20</b><br>
+• เน้นกำลังสูงสุด: 12.0 - 12.6 : 1<br><br>
+<b>E85</b><br>
+• เน้นกำลังสูงสุด: 9.5 - 10.5 : 1
+</div>
+</div>
+
+<div class="card">
+<h2>5️⃣ อัตราส่วนกำลังอัดแนะนำ (CR)</h2>
+<div class="small">
+<b>โซฮอล์ 91</b><br>
+• แนะนำ: 9.5 - 10.5 : 1 (เกิน 11.0 เสี่ยงเสื่อมสภาพไว)<br><br>
+<b>โซฮอล์ 95</b><br>
+• แนะนำ: 10.5 - 12.0 : 1 (กำลังดีสำหรับรถซิ่งใช้งาน)<br><br>
+<b>E20</b><br>
+• แนะนำ: 11.5 - 13.0 : 1 (ทนความร้อนได้ดีขึ้น)<br><br>
+<b>E85</b><br>
+• แนะนำ: 13.0 - 15.5+ : 1 (เหมาะสำหรับรถแข่งเต็มตัว)
+</div>
+</div>
+
+<div class="card">
+<h2>6️⃣ ระยะลูกสูบตกขอบ (Squish Clearance)</h2>
+<div class="small">
+• รถบ้านใช้งานทั่วไป: 0.8 - 1.0 มม.<br>
+• รถซิ่ง / ทริป: 0.6 - 0.8 มม.<br>
+• รถแข่ง Drag / สเต็ปเปิดหน้าหมวก: ต่ำกว่า 0.6 มม. (ต้องวัดระยะวาล์วให้ดี)
+</div>
+</div>
+
+</div>
+
+<script>
+function evaluateInput(inputEl) {
+    let val = inputEl.value.trim();
+    if (!val) return;
+    if (/^[0-9.+\-*/()\s]+$/.test(val)) {
+        try {
+            let result = new Function('return ' + val)();
+            if (typeof result === 'number' && !isNaN(result)) {
+                inputEl.value = Number(result.toFixed(3));
+            }
+        } catch (e) {}
+    }
+}
+
+function parseVal(id) {
+    let el = document.getElementById(id);
+    evaluateInput(el);
+    return parseFloat(el.value);
+}
+
+function calcCC(){
+    let bore = parseVal('bore');
+    let stroke = parseVal('stroke');
+    let cyl = parseVal('cyl');
+    if(!bore || !stroke || !cyl) {
+        document.getElementById('ccResult').innerHTML = "<span class='warn'>❌ กรุณากรอกข้อมูลให้ครบถ้วน</span>";
+        return;
+    }
+    let cc = (Math.PI / 4) * Math.pow(bore, 2) * stroke * cyl / 1000;
+    document.getElementById('ccResult').innerHTML = "📊 ความจุเครื่องยนต์: <b style='color:#00d9ff'>" + cc.toFixed(2) + " cc</b>";
+}
+
+function calcHead(){
+    let vd = parseVal('vd');
+    let rc = parseVal('rc');
+    let fuel = document.getElementById('fuel').value;
+    if(!vd || !rc) {
+        document.getElementById('headResult').innerHTML = "<span class='warn'>❌ กรุณากรอกข้อมูลให้ครบถ้วน</span>";
+        return;
+    }
+    if(rc <= 1) {
+        document.getElementById('headResult').innerHTML = "<span class='warn'>⚠️ ค่ากำลังอัดต้องมากกว่า 1</span>";
+        return;
+    }
+    let vc = vd / (rc - 1);
+    let note = "";
+    if(fuel === "91"){
+        note = rc > 11 ? '<span class="warn">⚠️ กำลังอัดสูงเกินไปสำหรับ 91 (เสี่ยงน็อค)</span>' : '<span class="good">✅ กำลังอัดปลอดภัยสำหรับ 91</span>';
+    } else if(fuel === "95"){
+        note = rc <= 12.2 ? '<span class="good">✅ กำลังอัดเหมาะสมกับ 95</span>' : '<span class="warn">⚠️ กำลังอัดสูง ต้องสไลด์แคม/จูนไฟละเอียด</span>';
+    } else if(fuel === "E20"){
+        note = rc <= 13.2 ? '<span class="good">✅ กำลังอัดกำลังดีสำหรับ E20</span>' : '<span class="warn">⚠️ ค่อนข้างสูงสำหรับ E20 ใช้งาน</span>';
+    } else if(fuel === "E85"){
+        note = rc >= 12.5 ? '<span class="good">🔥 เหมาะสมมาก E85 ดึงพลังงานได้เต็มที่</span>' : '<span class="warn">💡 กำลังอัดน้อยไปนิดสำหรับ E85 แต่เติมได้</span>';
+    }
+    document.getElementById('headResult').innerHTML = "📐 ปริมาตรเบ้าฝาที่ต้องทำ: <b style='color:#00d9ff'>" + vc.toFixed(2) + " cc</b><br>" + note;
+}
+
+function calcThrottle(){
+    let cc = parseVal('enginecc');
+    let rpm = parseVal('rpm');
+    let style = document.getElementById('style').value;
+    if(!cc || !rpm) {
+        document.getElementById('throttleResult').innerHTML = "<span class='warn'>❌ กรุณากรอกข้อมูลให้ครบถ้วน</span>";
+        return;
+    }
+    let liters = cc / 1000;
+    let tb = 0.76 * Math.sqrt(liters * rpm);
+    if(style === "race"){ tb += 1; }
+    if(style === "drag"){ tb += 2; }
+    document.getElementById('throttleResult').innerHTML = "🎯 ขนาดลิ้นเร่งที่แนะนำ: <b style='color:#00d9ff'>" + tb.toFixed(1) + " มม.</b>";
+}
+</script>
+</body>
+</html>
